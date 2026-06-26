@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced HTTP Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <h1>HTTP Request Flow</h1>
+                <button id="themeToggle" class="btn-icon" title="Toggle Dark/Light Mode">☀️</button>
+            </div>
+            
+            <div class="header-controls">
+                <label for="statusSelect">Simulate:</label>
+                <select id="statusSelect" class="dropdown">
+                    <option value="200">200 OK</option>
+                    <option value="404">404 Not Found</option>
+                    <option value="500">500 Server Error</option>
+                </select>
+                <button id="sendBtn" class="btn-primary">
+                    <span class="btn-text">Send Request</span>
+                    <div class="spinner" id="btnSpinner" style="display: none;"></div>
+                </button>
+            </div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="main-content">
+            <div class="visualization-area">
+                <!-- Node: Browser -->
+                <div class="node browser" id="nodeBrowser">
+                    <div class="icon">🌐</div>
+                    <div class="label">Browser (Client)</div>
+                </div>
+
+                <!-- Node: DNS -->
+                <div class="node dns" id="nodeDns">
+                    <div class="icon">🔍</div>
+                    <div class="label">DNS Server</div>
+                </div>
+
+                <!-- Node: Server -->
+                <div class="node server" id="nodeServer">
+                    <div class="icon">💾</div>
+                    <div class="label">Web Server</div>
+                </div>
+
+                <!-- Paths connecting the nodes -->
+                <svg class="paths-svg">
+                    <!-- Browser to DNS -->
+                    <path id="pathBrowserDns" d="M 150 150 Q 300 50 450 150" class="path-line" />
+                    <!-- DNS to Browser -->
+                    <path id="pathDnsBrowser" d="M 450 150 Q 300 250 150 150" class="path-line" />
+                    <!-- Browser to Server -->
+                    <path id="pathBrowserServer" d="M 150 150 Q 450 400 750 150" class="path-line" />
+                    <!-- Server to Browser -->
+                    <path id="pathServerBrowser" d="M 750 150 Q 450 300 150 150" class="path-line" />
+                </svg>
+
+                <!-- The traveling packet -->
+                <div class="packet" id="packet">✉️</div>
+            </div>
+
+            <!-- Side Panel for History -->
+            <div class="history-panel">
+                <h3>Request History</h3>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty">No requests yet.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+                <span class="terminal-title">Network Log</span>
+            </div>
+            <div class="terminal-body" id="terminalLog">
+                <div class="log-line">Waiting for request...</div>
+            </div>
+            <div class="response-panel" id="responsePanel" style="display: none;">
+                <div class="status-code">Status: <span id="finalStatusText" class="success">200 OK</span></div>
+                <pre><code id="jsonResponse"></code></pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
